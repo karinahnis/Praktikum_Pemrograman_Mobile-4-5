@@ -1,8 +1,12 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class QuestWidget extends StatelessWidget {
-  const QuestWidget({super.key});
+  // Deklarasi variabel untuk menampung data dari luar
+  final String title;
+  final String reward;
+
+  // Masukkan ke dalam constructor agar wajib diisi saat dipanggil
+  const QuestWidget({super.key, required this.title, required this.reward});
 
   @override
   Widget build(BuildContext context) {
@@ -10,43 +14,68 @@ class QuestWidget extends StatelessWidget {
       onTap: () {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text("Quest Clicked!")));
+        ).showSnackBar(SnackBar(content: Text("Quest: $title Clicked!")));
       },
-      child: Ink(
-        padding: .all(12),
+
+      child: Container(
+        // Menggunakan Container biasa agar lebih mudah diatur margin-nya
+        margin: const EdgeInsets.only(bottom: 10), // Memberi jarak antar kartu
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.grey.withAlpha(14),
-          borderRadius: .circular(14),
-          border: .all(color: Colors.black.withAlpha(20)),
+          color: Colors.white, // Diubah ke putih agar sesuai gambar
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: Colors.black.withAlpha(15),
+          ), // Menyesuaikan border
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withAlpha(12),
+              color: Colors.black.withAlpha(8),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
           ],
         ),
+
         child: Row(
           children: [
             Container(
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.purpleAccent.withAlpha(12),
-                borderRadius: .circular(12),
+                color: Colors.blue.withAlpha(
+                  20,
+                ), // Ikon background biru sesuai gambar
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(Icons.task_alt, color: Colors.purpleAccent),
+              child: const Icon(
+                Icons.check_circle_outline,
+                color: Colors.blue,
+              ), // Ikon checklist
             ),
+
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
-                crossAxisAlignment: .start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Kalahkan 3 Tikus", style: TextStyle(fontWeight: .bold)),
-                  SizedBox(height: 2),
-                  Text("Reward : 20+ MBG", style: TextStyle(fontSize: 12)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    "Reward : $reward",
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                  ),
                 ],
               ),
             ),
+
+            // Tambahan ikon panah di ujung kanan agar persis seperti gambar
+            Icon(Icons.chevron_right, color: Colors.grey[400]),
           ],
         ),
       ),
