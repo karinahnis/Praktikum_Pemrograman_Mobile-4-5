@@ -12,6 +12,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Data Quest yang terorganisir dalam list
+    final List<Map<String, String>> quests = [
+      {"title": "Kalahkan 3 Goblin", "reward": "+20 MBG"},
+      {"title": "Ambil 2 Potion", "reward": "+10 MBG"},
+      {"title": "Latihan di arena", "reward": "+15 MBG"},
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: Text("Adventure Guild"),
@@ -22,9 +29,10 @@ class MyApp extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            HeaderWidget(name: "Ica", role: "warior", level: 111),
-            SizedBox(height: 8),
+            HeaderWidget(name: "Ica", role: "warrior", level: 111),
+            SizedBox(height: 16),
 
+            // Bagian ChipWidget
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -55,12 +63,26 @@ class MyApp extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 8),
-            Text(
+
+            // Bagian QuestWidget
+            const Text(
               "Today's Quests",
-              style: TextStyle(fontWeight: .bold, fontSize: 16),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
-            QuestWidget(),
+            const SizedBox(height: 8),
+
+            // Menampilkan QuestWidget secara dinamis berdasarkan data dalam list
+            Column(
+              children: quests.map((quest) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: QuestWidget(
+                    title: quest["title"]!,
+                    reward: quest["reward"]!,
+                  ),
+                );
+              }).toList(),
+            ),
           ],
         ),
       ),
